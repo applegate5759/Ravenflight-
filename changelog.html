@@ -168,7 +168,8 @@ li{margin:0 0 8px}
 <article class="release" id="v1-1-16">
 <h2>1.1.16 for Android <time datetime="2026-12-05">Dec 5, 2026</time></h2>
 <ul>
-<li><strong>Post-quantum encryption.</strong> The app&rsquo;s own connections &mdash; Gemini and Grok, the news feed, news pictures, and site icons &mdash; now use a hybrid post-quantum key exchange, X25519 + ML-KEM-768 (X25519MLKEM768). If a server cannot do that, the app falls back to X25519. NIST P-256 is never offered for these connections.</li>
+<li><strong>Post-quantum encryption.</strong> The app&rsquo;s own connections &mdash; Gemini and Grok, the news feed, news pictures, and site icons &mdash; now use a hybrid post-quantum key exchange, X25519 + ML-KEM-768 (X25519MLKEM768). If a server cannot do that, the app falls back to X25519. NIST P-256 is never offered by default.</li>
+<li>Settings &rarr; Security has an optional <strong>Allow P-256 (compatibility)</strong> switch. It is off by default, so post-quantum without P-256 is the default. Turning it on lets servers that only support P-256 connect. Post-quantum key exchange is still offered first.</li>
 <li>The same rules close a TLS 1.2 gap: a server must use forward-secret key exchange (ECDHE), or TLS 1.3.</li>
 <li>Settings &rarr; Security &rarr; Post-quantum key exchange shows whether the patch is on, and which key exchange each of those servers used.</li>
 <li>Web pages you visit are still secured by Android System WebView, which already uses post-quantum key exchange by default. This patch does not replace that, and it does not cover every connection the pages themselves make.</li>
