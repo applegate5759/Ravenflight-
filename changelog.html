@@ -165,6 +165,21 @@ li{margin:0 0 8px}
 <h1>Changelog</h1>
 <p>What&rsquo;s new in Ravenflight, newest first. Versions 1.1.3 and 1.1.4 were folded into 1.1.5 and were not published on their own.</p>
 
+<article class="release" id="v1-1-23-linux">
+<h2>1.1.23 for Linux <time datetime="2026-12-05">Dec 5, 2026</time></h2>
+<ul>
+<li>The Linux app catches up with Android 1.1.23.</li>
+<li><strong>Ravenflight Firewall, two layers.</strong> Layer 1 filters trackers and ads, malware and phishing, and cryptomining on your computer, with optional adult and social-widget lists, your own block and allow lists, and a per-site pause from the shield. Layer 2 is a local filtering proxy inside the app. It looks up sites over encrypted DNS (Cloudflare 1.1.1.1 or 1.1.1.2, or Quad9) and blocks scam and malware domains, known malicious IP addresses, and DNS-rebinding tricks. Each layer keeps its settings and logs encrypted with AES-256-GCM under its own key.</li>
+<li><strong>Null routing.</strong> Blocked requests go nowhere, and blocked pages show a clear notice with Go back, Allow this site, and Firewall settings. The null log forgets each page's entries once you leave it, and it clears itself after 2 hours of use (you can choose 30 minutes, 1, 2 or 4 hours, or off).</li>
+<li><strong>Anti-tracking.</strong> Tracking parameters are removed from the addresses you open, well-known tracking cookies are cleared, and cross-site referrers are dropped. Ravenflight also sends Do Not Track and Global Privacy Control. There are optional logs for overall traffic and for what Ravenflight itself accesses, both off by default.</li>
+<li><strong>Post-quantum encryption.</strong> Web pages use hybrid X25519 + ML-KEM-768 wherever the site supports it. Ravenflight's own connections (news feed, encrypted DNS, API-key chat) use X25519 + ML-KEM-768 and never fall back to NIST P-256 unless you turn on compatibility mode.</li>
+<li><strong>AI panel with no API key.</strong> Gemini is the default and Grok is an option. Each opens in a side panel where you sign in with your own account. "This page" hands the current page to the chat. The API-key chat is still in the menu.</li>
+<li>A launch screen shows the raven while start-up events scroll underneath. You can turn this off in Settings.</li>
+<li>Import bookmarks from Chrome, Firefox, Edge, or Brave (HTML), skipping duplicates. Export them back to HTML, or open tabs from a .txt or HTML list.</li>
+<li>Linux downloads: AppImage, .deb, Arch (pacman), and Fedora / openSUSE (.rpm).</li>
+</ul>
+</article>
+
 <article class="release" id="v1-1-23">
 <h2>1.1.23 for Android</h2>
 <ul>
