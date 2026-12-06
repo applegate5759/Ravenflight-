@@ -154,8 +154,13 @@ section{margin:42px 0}
 section>h2{font-size:1.35rem;color:var(--accent2);text-align:center;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
-.card h3{font-size:1.02rem;margin:0 0 6px;color:var(--accent2)}
-.card p{margin:0;font-size:.95rem;color:#d6cdef}
+.card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.02rem;font-weight:650;color:var(--accent2);cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::marker{content:""}
+.card summary::after{content:"+";flex:none;color:#c4a8c8;font-weight:500}
+.card[open] summary::after{content:"\2212"}
+.card summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.card p{margin:8px 0 0;font-size:.95rem;color:#d6cdef}
 .shots-wrap{margin:0 -20px;padding:0 20px}
 .shots{display:flex;gap:14px;overflow-x:auto;padding:8px 4px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-color:#3b2a66 transparent}
 .shots::-webkit-scrollbar{height:8px}
@@ -248,7 +253,7 @@ a{color:var(--link)}
       <div class="cta-row">
         <a class="btn" href="mailto:applegate5759@gmail.com?subject=Ravenflight%20tester">Join the beta</a>
         <div class="play-dl">
-          <a class="btn" href="https://play.google.com/apps/testing/com.ravenflight.browser">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.ravenflight.browser" target="_blank" rel="noopener">
             <svg class="play-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M8.7 4.5 7.1 1.7" fill="none" stroke="#1a0a2e" stroke-width="1.5" stroke-linecap="round"/>
               <path d="M15.3 4.5 16.9 1.7" fill="none" stroke="#1a0a2e" stroke-width="1.5" stroke-linecap="round"/>
@@ -262,7 +267,7 @@ a{color:var(--link)}
               <rect x="13.1" y="18.5" width="2.4" height="3.3" rx="1" fill="#1a0a2e"/>
             </svg>Get it on Google Play (beta)
           </a>
-          <p class="play-note">Tap 'Become a tester', then install from Google Play.</p>
+          <p class="play-note">Opens the Ravenflight listing on Google Play.</p>
         </div>
         <div class="linux-dl">
           <a class="btn" href="https://github.com/applegate5759/Ravenflight-/releases/tag/linux-v1.1.15">
@@ -294,34 +299,41 @@ a{color:var(--link)}
   <section aria-labelledby="features-heading">
     <h2 id="features-heading">What you get</h2>
     <div class="grid">
-      <article class="card">
-        <h3>Ad &amp; tracker blocker</h3>
+      <details class="card">
+        <summary>Ad &amp; tracker blocker</summary>
         <p>Blocks about 350 known ad and tracking domains, right on your device. Tap the shield to allow ads on sites you want to support.</p>
-      </article>
-      <article class="card">
-        <h3>News on your home page</h3>
+        <p>Ravenflight runs a built-in two-layer firewall on your device. Layer 1 filters every request by domain (ad/analytics trackers, malware and phishing, cryptomining, and optional adult and social-widget lists); Layer 2 is a local proxy with encrypted DNS that also blocks malicious IPs and DNS-rebinding. Flagged requests are null-routed &mdash; dropped to a dead end so nothing leaves your phone &mdash; and tracking parameters and cookies are stripped while Do Not Track and Global Privacy Control signals are sent. Tap the shield to see what was blocked on a page, or allow ads on sites you want to support. A verbose System Access Log lets you see exactly what&rsquo;s happening.</p>
+      </details>
+      <details class="card">
+        <summary>News on your home page</summary>
         <p>Headline cards with each story&rsquo;s own picture, below your shortcuts. You can turn the feed off in Settings.</p>
-      </article>
-      <article class="card">
-        <h3>Private tabs</h3>
+        <p>Headline cards, each with the story&rsquo;s own picture, appear below your shortcuts on the start page. Tap one to read it. You can turn the feed off anytime in Settings. The feed and its images load over Ravenflight&rsquo;s own post-quantum-encrypted connections.</p>
+      </details>
+      <details class="card">
+        <summary>Private tabs</summary>
         <p>Browse without saving history. Private tabs wipe their cookies when you close them.</p>
-      </article>
-      <article class="card">
-        <h3>Dark mode for websites</h3>
+        <p>Private tabs don&rsquo;t save history. On recent Android System WebView versions they also use a separate cookie and storage profile that&rsquo;s wiped when you close the last private tab. Long-press any link to open it directly in a new private tab.</p>
+      </details>
+      <details class="card">
+        <summary>Dark mode for websites</summary>
         <p>Darken bright pages: Off, On, or Follow system.</p>
-      </article>
-      <article class="card">
-        <h3>Raven themes and wallpapers</h3>
+        <p>Darken bright pages for night reading. Choose Off, On, or Follow system, so pages can match your phone&rsquo;s dark mode automatically.</p>
+      </details>
+      <details class="card">
+        <summary>Raven themes and wallpapers</summary>
         <p>Four free themes, six premium raven themes ($0.99 each), night-sky wallpapers, or your own photo.</p>
-      </article>
-      <article class="card">
-        <h3>Grok AI assistant (optional)</h3>
+        <p>Four free themes (Midnight Raven, Crimson Raven, Storm Grey, Emerald Night) plus six premium raven themes ($0.99 each &mdash; all free on Linux). Give your start page one of four original night-sky wallpapers, or use a photo from your own gallery.</p>
+      </details>
+      <details class="card">
+        <summary>Grok AI assistant (optional)</summary>
         <p>Chat with Grok or ask about the page you&rsquo;re reading, using your own xAI key. Nothing is sent unless you use it.</p>
-      </article>
-      <article class="card">
-        <h3>Easy VPN access</h3>
+        <p>Chat with an AI assistant right inside the browser &mdash; no setup and no API key needed. Gemini is built in by default, with Grok from xAI as an option; just sign in to your own account. Tap &ldquo;Ask about this page&rdquo; for a summary of what you&rsquo;re reading. Your AI sign-in is kept separate from your normal and private browsing, and AI replies can be wrong, so double-check anything important.</p>
+      </details>
+      <details class="card">
+        <summary>Easy VPN access</summary>
         <p>Open the free Proton VPN app straight from the menu.</p>
-      </article>
+        <p>Open the free Proton VPN app straight from Ravenflight&rsquo;s menu for an encrypted connection when you want one.</p>
+      </details>
     </div>
   </section>
 
