@@ -160,7 +160,7 @@ li{margin:0 0 8px}
 <main>
 <a class="back" href="index.html">&larr; Ravenflight home</a>
 <h1>Ravenflight Browser – Privacy Policy</h1>
-<p class="meta"><strong>Effective date:</strong> October 23, 2026 (applies to version 1.1.5 and later)<br>
+<p class="meta"><strong>Effective date:</strong> December 5, 2026 (applies to version 1.1.5 and later; the Linux firewall and encrypted-DNS description applies to Linux 1.1.23 and later)<br>
 <strong>Developer:</strong> <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines)<br>
 <strong>Contact:</strong> <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a><br>
 <strong>App:</strong> Ravenflight (Android package <code>com.ravenflight.browser</code>; desktop app for Linux, Windows and macOS)</p>
@@ -190,7 +190,8 @@ li{margin:0 0 8px}
 <p>Ravenflight connects only to:</p>
 <ul>
 <li>the websites you choose to visit;</li>
-<li>the search engine you select when you type a search (Android: Google by default, with DuckDuckGo available in Settings; desktop: DuckDuckGo by default, with Google available);</li>
+<li>the search engine you select when you type a search (Google by default on Android and on Linux, with DuckDuckGo available in Settings; on Windows and macOS, DuckDuckGo by default, with Google available);</li>
+<li>on Linux, the encrypted-DNS resolver you choose for Ravenflight Firewall's second layer: Cloudflare (<code>1.1.1.1</code> or <code>1.1.1.2</code>) or Quad9. A lookup tells that resolver the domain name and, like any network request, your IP address. It is not sent to the developer. You can read each resolver's own policy at <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://www.quad9.net/privacy/">Quad9</a>;</li>
 <li>on Android, the start-page shortcut sites themselves (for example wikipedia.org or github.com), to download each site's own logo (its home page and icon files) about once every two weeks. This is never done from private tabs, no cookies are sent, and no third-party favicon service is used;</li>
 <li>on Android, <strong>Google News</strong>, when the home page’s news feed is on (it is on by default). The home page downloads headlines from Google News’s public RSS feeds (<code>news.google.com</code>) for your device’s language and country. These requests contain only what any web request contains (your IP address, the app’s user agent and the language/country edition); no cookies, account, browsing history or other personal data are sent, and the developer receives nothing. It is never done in private tabs, and you can turn it off with <strong>Settings → Show news feed on home page</strong> or <strong>Hide feed</strong> in the feed’s menu. Ravenflight is not affiliated with Google News;</li>
 <li>on Android, <strong>news sites</strong>, to show each story’s picture in the feed. Only for cards that are about to scroll onto the screen, the app (1) asks <code>news.google.com</code> for the address of the original article behind the Google News link, (2) downloads the start of that article page from the news site (only the page header, at most 256 KB, to read its preview-image address, e.g. <code>og:image</code>), and (3) downloads that picture. If there is no picture, the app may download the news site’s own logo instead (as for shortcuts). These requests go directly from your device to Google News and the news site (and the image server the site names), with no cookies and no account; like any web request they reveal your IP address and the app’s user agent, and the site may learn that the story was shown in your feed. Nothing is sent to the developer and no third-party service is used. Pictures are shrunk and cached on your device only (memory and app cache), are deleted when you clear browsing data or uninstall the app, and are never fetched in private tabs or when the feed is off. Tapping a story opens it in the browser like any link.</li>
@@ -199,6 +200,16 @@ li{margin:0 0 8px}
 </ul>
 <p>Websites and search engines receive the information browsers normally send (for example your IP address, browser user agent and the requested page) and are governed by their own privacy policies, e.g. <a href="https://duckduckgo.com/privacy">DuckDuckGo</a> and <a href="https://policies.google.com/privacy">Google</a>.</p>
 <p>The built-in ad &amp; tracker blocker works entirely on your device using a list of domains bundled with the app (the list is not downloaded or updated from any server). No browsing data is sent anywhere to perform blocking, and blocked-request counts are kept only on your device. Website dark mode, themes and wallpapers are likewise applied locally and do not contact any server.</p>
+
+<h2>Ravenflight Firewall (Linux)</h2>
+<p>On Linux, Ravenflight Firewall runs on your computer. It does not send your browsing history, block lists, or logs to the developer.</p>
+<ul>
+<li><strong>Layer 1</strong> filters trackers and ads, malware and phishing, and cryptomining, plus any optional lists and the block and allow lists you keep. A per-site pause from the shield is stored with those lists, on your computer only.</li>
+<li><strong>Layer 2</strong> is a local filtering proxy inside the app. It looks up site names over encrypted DNS, using the resolver you pick (Cloudflare or Quad9, as above), and blocks scam and malware domains, known malicious IP addresses, and DNS-rebinding tricks. The lookup goes to that resolver, not to the developer.</li>
+<li>Each layer keeps its settings and logs on your computer, encrypted with AES-256-GCM under its own key. Those keys stay on your computer.</li>
+<li><strong>Null routing.</strong> A blocked request is not forwarded. The notice on a blocked page, and the null log, stay on your computer. The log forgets a page's entries when you leave that page, and it clears itself after 2 hours of use unless you choose 30 minutes, 1 hour, 4 hours, or off.</li>
+<li><strong>Anti-tracking</strong> removes tracking parameters from addresses you open, clears well-known tracking cookies, drops cross-site referrers, and sends Do Not Track and Global Privacy Control. Optional logs of overall traffic, and of what Ravenflight itself accesses, are off by default and stay on your computer.</li>
+</ul>
 
 <h2>Premium themes and Google Play (Android)</h2>
 <p>Premium themes are optional one-time purchases made through Google Play Billing. Payment is handled entirely by Google Play; the developer never receives your payment details. To show prices, complete purchases and restore them, the app talks to the Google Play app on your device, which shares your purchase history for Ravenflight's products (product ID, purchase status and a purchase token) with the app. The app keeps only the list of unlocked themes on your device; it is not sent to the developer or to any server operated by the developer. Google's handling of purchases is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
