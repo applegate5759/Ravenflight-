@@ -165,14 +165,50 @@ li{margin:0 0 8px}
 <h1>Changelog</h1>
 <p>What&rsquo;s new in Ravenflight, newest first. Versions 1.1.3 and 1.1.4 were folded into 1.1.5 and were not published on their own.</p>
 
+<article class="release" id="v1-1-23">
+<h2>1.1.23 for Android</h2>
+<ul>
+<li><strong>Bookmark and tab import.</strong> Import bookmarks from Chrome, Firefox, Edge, or Brave as Netscape HTML, skipping duplicates, and export them back to HTML.</li>
+<li>Open tabs from a file: a .txt list with one address per line, or an HTML list.</li>
+<li>Share one or more links from any app straight into Ravenflight as tabs.</li>
+</ul>
+</article>
+
+<article class="release" id="v1-1-22">
+<h2>1.1.22 for Android</h2>
+<ul>
+<li><strong>Embedded AI panel.</strong> An in-app chatbot, Gemini by default and Grok as an option. No API key: you sign in to your own account. The chat stays in its own persistent profile, separate from normal tabs and private tabs.</li>
+</ul>
+</article>
+
+<article class="release" id="v1-1-21">
+<h2>1.1.21 for Android</h2>
+<ul>
+<li><strong>Launch-screen system scroll.</strong> The boot screen shows a live system-access console as the app starts. It is kept in memory only and cleared when you close it. Tap to skip, or turn it off in Settings.</li>
+</ul>
+</article>
+
+<article class="release" id="v1-1-20">
+<h2>1.1.20 for Android</h2>
+<ul>
+<li><strong>Fix:</strong> the System Access Log switch on the app-open screen now shows reliably.</li>
+</ul>
+</article>
+
+<article class="release" id="v1-1-19">
+<h2>1.1.19 for Android</h2>
+<ul>
+<li><strong>Verbose logging and anti-tracking.</strong> A System Access Log on the app-open screen, and an overall traffic log in Settings. Both clear themselves after every 2 hours of app use.</li>
+<li>Tracker, ad, and analytics traffic is routed to /dev/null (a null sink). Tracking parameters (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>) are stripped, expired tracking cookies are dropped, and Do Not Track and Global Privacy Control signals are sent. Those requests show as <strong>SIGNAL NULLED</strong>.</li>
+</ul>
+</article>
+
 <article class="release" id="v1-1-16">
 <h2>1.1.16 for Android <time datetime="2026-12-05">Dec 5, 2026</time></h2>
 <ul>
-<li><strong>Post-quantum encryption.</strong> The app&rsquo;s own connections &mdash; Gemini and Grok, the news feed, news pictures, and site icons &mdash; now use a hybrid post-quantum key exchange, X25519 + ML-KEM-768 (X25519MLKEM768). If a server cannot do that, the app falls back to X25519. NIST P-256 is never offered by default.</li>
-<li>Settings &rarr; Security has an optional <strong>Allow P-256 (compatibility)</strong> switch. It is off by default, so post-quantum without P-256 is the default. Turning it on lets servers that only support P-256 connect. Post-quantum key exchange is still offered first.</li>
-<li>The same rules close a TLS 1.2 gap: a server must use forward-secret key exchange (ECDHE), or TLS 1.3.</li>
-<li>Settings &rarr; Security &rarr; Post-quantum key exchange shows whether the patch is on, and which key exchange each of those servers used.</li>
-<li>Web pages you visit are still secured by Android System WebView, which already uses post-quantum key exchange by default. This patch does not replace that, and it does not cover every connection the pages themselves make.</li>
+<li><strong>Post-quantum encryption.</strong> Hybrid post-quantum TLS (X25519MLKEM768, ML-KEM-768 plus X25519) on every connection the app makes itself, through the bundled Conscrypt/BoringSSL stack, so it is the same on Android API 24 through 36. Hardened through 1.1.19.</li>
+<li>By default the app offers X25519MLKEM768, then X25519, then P-384. NIST P-256 is not offered, so there is no downgrade path to it. TLS 1.2 is limited to forward-secret key exchange (ECDHE).</li>
+<li>Optional compatibility mode (Settings &rarr; Security) still offers the post-quantum group first, and also allows P-256 for servers that need it.</li>
 </ul>
 </article>
 
@@ -327,6 +363,6 @@ li{margin:0 0 8px}
 </ul>
 </article>
 </main>
-<footer class="site-footer"><p>Developed by <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines)</p><p>&copy; 2026 <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines) &middot; Ravenflight</p></footer>
+<footer class="site-footer"><p>Developed by <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines)</p><p>&copy; 2027&ndash;2028 <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines) &middot; Ravenflight</p></footer>
 </body>
 </html>
